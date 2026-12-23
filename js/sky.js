@@ -180,7 +180,7 @@ class Sky {
       for (const [n, v] of [['F', this.F], ['R', this.R], ['U', this.U], ['sun', sun], ['moon', moon]]) gl.uniform3fv(u[n], v);
       gl.uniformMatrix3fv(u.toEq, false, M.flat()); // M's rows as columns: the transpose, which is the inverse
       gl.uniform2fv(u.c, c);
-      for (const [n, v] of [['s', this.s * dp], ['moonB', BODY.Moon.lit ** 2 * smooth(-1, 12, BODY.Moon.altNow)], ['atmo', +o.atmo], ['dark', o.dark], ['pass', pass], ['mwOn', +(o.mw && !!this.mwReady)]]) gl.uniform1f(u[n], v);
+      for (const [n, v] of [['s', this.s * dp], ['moonB', BODY.Moon.lit ** 2 * smooth(-1, 12, BODY.Moon.altNow) * mix(.2, 1, smooth(2, 25, this.fov))], ['atmo', +o.atmo], ['dark', o.dark], ['pass', pass], ['mwOn', +(o.mw && !!this.mwReady)]]) gl.uniform1f(u[n], v);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     gl.disable(gl.BLEND); sky(0);
