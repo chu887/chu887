@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tonight’s sky planetarium</title>
+<meta name="claude:search" content="An interactive planetarium showing the real night sky for any place and date, with a guided tour of what is up tonight. Drag to look around, zoom into planets and the Moon, run the night forwards, search for stars and constellations, and tap anything to identify it. Full-screen dark star map over a hilly horizon. Also: star chart, sky map, stargazing guide, like Stellarium.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06181f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Josefin+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="sky" tabindex="0" role="application" aria-label="Sky view. Arrow keys look around, plus and minus zoom."></canvas>
+
+<header>
+  <button id="placeBtn" class="place" aria-expanded="false" aria-controls="settings"><b id="placeName">…</b><span id="clock"></span></button>
+  <div class="find">
+    <input id="find" type="search" placeholder="Find a star" aria-label="Find an object" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
+    <ul id="found" role="listbox" aria-label="Matches" hidden></ul>
+  </div>
+  <button id="setBtn" class="ghost" aria-expanded="false" aria-controls="settings">Settings</button>
+</header>
+
+<section id="settings" aria-label="Settings" hidden>
+  <div class="row"><label for="city">Place</label><select id="city"></select></div>
+  <div class="pair">
+    <div><label for="lat">Latitude</label><input id="lat" type="number" min="-89" max="89" step="0.01" inputmode="text"></div>
+    <div><label for="lon">Longitude</label><input id="lon" type="number" min="-180" max="180" step="0.01" inputmode="text"></div>
+  </div>
+  <p id="placeNote" class="note"></p>
+  <div class="row"><label for="date">Night of</label><input id="date" type="date" min="1900-01-01" max="2100-12-31"></div>
+  <div class="row"><label for="dark">Darkness of your site</label>
+    <select id="dark"><option value="0">City centre</option><option value="0.5">Suburbs</option><option value="1">Countryside</option></select></div>
+  <fieldset><legend>Show</legend><div id="toggles"></div></fieldset>
+</section>
+
+<main id="panel" aria-label="Guided tour">
+  <button id="fold" class="ghost" aria-expanded="true" aria-controls="card">Hide</button>
+  <div id="card" tabindex="-1"></div>
+</main>
+
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+
+<footer>
+  <button id="play" aria-label="Run the night forwards"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg></button>
+  <div class="track">
+    <input id="time" type="range" step="1" aria-label="Time of night">
+    <div class="ends"><span id="t0"></span><span id="t1"></span></div>
+  </div>
+  <output id="now" for="time"></output>
+  <button id="live" class="ghost">Now</button>
+</footer>
+<div id="red" hidden></div>
+<noscript><p style="position:fixed;inset:40% 16px auto;color:#fff;text-align:center">The planetarium needs JavaScript to draw the sky.</p></noscript>
+
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="data/sky-data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
